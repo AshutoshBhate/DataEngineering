@@ -68,7 +68,7 @@ df.display()
 
 # COMMAND ----------
 
-df.write.mode("overwrite").format("delta").save("abfss://silver@databrickscygnusete.dfs.core.windows.net/products").save()
+df.write.mode("overwrite").format("delta").save("abfss://silver@databrickscygnusete.dfs.core.windows.net/products")
 
 # COMMAND ----------
 
