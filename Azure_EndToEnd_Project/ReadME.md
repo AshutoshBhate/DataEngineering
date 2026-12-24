@@ -9,7 +9,7 @@
 
 This project demonstrates a complete, end-to-end data engineering pipeline built on the Azure cloud platform using Azure Databricks. It ingests raw transactional data, processes it through a multi-layered **Medallion Architecture** (Bronze, Silver, Gold), and models it into a **Star Schema** optimized for analytics.
 
-The pipeline leverages modern data engineering practices, including incremental data loading with **Spark Structured Streaming** and **Autoloader**, implementation of **Slowly Changing Dimensions (SCD Type 1 & 2)**, and automated workflow orchestration using **Databricks Jobs**.
+The pipeline leverages modern data engineering practices, including incremental data loading with **Spark Structured Streaming** and **Auto Loader**, implementation of **Slowly Changing Dimensions (SCD Type 1 & 2)**, and automated workflow orchestration using **Databricks Jobs**.
 
 ---
 
@@ -19,7 +19,7 @@ The pipeline leverages modern data engineering practices, including incremental 
 * **Data Lake**: Azure Data Lake Storage (ADLS) Gen2
 * **Processing Engine**: Azure Databricks, Apache Spark (PySpark)
 * **Data Format**: Parquet (Bronze), Delta Lake (Silver and Gold)
-* **Ingestion**: Databricks Autoloader, Spark Structured Streaming
+* **Ingestion**: Databricks Auto Loader, Spark Structured Streaming
 * **Orchestration**: Databricks Jobs
 * **Declarative Pipeline**: Delta Live Tables, for the product dimension
 * **Governance**: Unity Catalog
@@ -34,7 +34,7 @@ The entire pipeline is orchestrated within Azure Databricks, reading from and wr
 graph LR
     %% 1. Define all nodes first
     RawFiles["Raw Parquet Files"]
-    AutoLoader["Autoloader (Incremental Ingestion)"]
+    AutoLoader["Auto Loader (Incremental Ingestion)"]
     SilverCustomers["Silver_Customers"]
     SilverProducts["Silver_Products"]
     SilverOrders["Silver_Orders"]
@@ -101,7 +101,7 @@ graph LR
 ## Key Features
 
 * **Medallion Architecture**: Segregates data into Bronze (raw), Silver (cleaned), and Gold (modelled as a star schema) layers.
-* **Incremental Ingestion**: Uses Autoloader to efficiently process only new data, avoiding full re-scans.
+* **Incremental Ingestion**: Uses Auto Loader to efficiently process only new data, avoiding full re-scans.
 * **Slowly Changing Dimensions**: Customers use SCD Type 1 (overwrite, with a Delta MERGE); products use SCD Type 2 (historical tracking, with Delta Live Tables).
 * **Star Schema Modeling**: Creates optimized dimension and fact tables in the Gold layer for fast analytical queries.
 * **Automated Orchestration**: Utilizes Databricks Jobs to define dependencies and automate the end-to-end workflow.
